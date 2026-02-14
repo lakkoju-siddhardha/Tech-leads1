@@ -48,7 +48,7 @@ function startCheckIn() {
 
 // Analyze mood function
 async function analyzeMood() {
-    userInput = document.getElementById("mood-text").value.trim(); // ✅ FIX: update global
+    const userInput = document.getElementById("mood-text").value.trim();
 
     if (!userInput) {
         alert("Please share how you're feeling.");
@@ -68,39 +68,36 @@ async function analyzeMood() {
             body: JSON.stringify({ message: userInput })
         });
 
+        if (!response.ok) {
+            throw new Error("Server error");
+        }
+
         const data = await response.json();
 
         document.getElementById("mood-analysis").innerHTML = `
             <div class="mood-analysis-result">
                 <h4>AI Analysis</h4>
-                <p>${data.reply || data.error || "No response from AI"}</p>
+                <p>${data.reply || "No response from AI"}</p>
             </div>
         `;
 
         document.getElementById("ai-response").style.display = "block";
 
-        // ✅ SHOW PEER SUPPORT
-        showPeerSupport();
+        speakText(data.reply);
 
-        // ✅ SPEAK
-        speakText(data.reply || data.error || "No response from AI");
-
-        // ✅ SCROLL
-        document.getElementById("ai-response").scrollIntoView({
-            behavior: "smooth"
-        });
+        showPeerSupport(); // 👈 THIS WAS MISSING
 
     } catch (error) {
-        console.error(error);
-        alert("Error connecting to AI");
+        console.error("Error:", error);
+        alert("Error connecting to AI. Check backend.");
+    } finally {
+        analyzeButton.innerHTML = "Analyze My Mood";
+        analyzeButton.disabled = false;
     }
-
-    analyzeButton.innerHTML = "Analyze My Mood";
-    analyzeButton.disabled = false;
 }
 
 
-        
+      
 
  
 function startVoice() {
