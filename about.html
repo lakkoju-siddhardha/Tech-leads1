@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - FeelSync</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #2d3748;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #5a67d8;
+            text-decoration: none;
+        }
+
+        .heart-icon {
+            font-size: 1.8rem;
+            color: #f56565;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #5a67d8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 4rem;
+            color: white;
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-section p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .mission-statement {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .mission-statement h2 {
+            font-size: 2rem;
+            color: #5a67d8;
+            margin-bottom: 1rem;
+        }
+
+        .mission-statement p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #4a5568;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-card p {
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        .values-section {
+            margin: 3rem 0;
+        }
+
+        .values-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            color: #5a67d8;
+            margin-bottom: 2rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .value-item {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #5a67d8;
+        }
+
+        .value-item h4 {
+            font-size: 1.2rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .value-item p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .theme-alignment {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .theme-alignment h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .theme-pillars {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .pillar {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .cta-button {
+            background: #5a67d8;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(90, 103, 216, 0.4);
+        }
+
+        .cta-button:hover {
+            background: #4c51bf;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(90, 103, 216, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .content-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .theme-pillars {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span class="heart-icon">❤️</span>
+            <span>SoulNest</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="hero-section">
+            <h1>About SoulNest</h1>
+            <p>Empowering students to understand their emotions and find support when they need it most</p>
+        </div>
+
+        <div class="content-section">
+            <div class="mission-statement">
+                <h2>Our Mission</h2>
+                <p>
+                    SoulNest is dedicated to revolutionizing student mental health support through the power of artificial intelligence and authentic human connection. We believe that every student deserves access to immediate emotional support and a safe space to express themselves without judgment. Our platform combines cutting-edge AI technology with the irreplaceable value of peer support to create a comprehensive emotional wellness ecosystem.
+                </p>
+            </div>
+
+            <h2 style="text-align: center; color: #5a67d8; margin-bottom: 2rem;">How SoulNest Works</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">✍️</div>
+                    <h3>Express Yourself</h3>
+                    <p>Share your thoughts and feelings in a safe, judgment-free space. Type freely about your day, emotions, or what's on your mind.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Mood Detection</h3>
+                    <p>Our advanced AI analyzes your words to understand your emotional state, providing accurate mood recognition in real-time.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>Instant Support</h3>
+                    <p>Receive personalized coping strategies, resources, and techniques tailored to your specific emotional needs.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Peer Connection</h3>
+                    <p>Choose to connect anonymously with someone experiencing similar emotions for mutual support and understanding.</p>
+                </div>
+            </div>
+
+            <div class="values-section">
+                <h2>Our Core Values</h2>
+                <div class="values-grid">
+                    <div class="value-item">
+                        <h4>🔒 Privacy First</h4>
+                        <p>Your emotional journey is personal. We prioritize anonymity and data protection at every step.</p>
+                    </div>
+                    <div class="value-item">
+                        <h4>🌟 Accessibility</h4>
+                        <p>Mental health support should be available 24/7, not just during office hours.</p>
+                    </div>
+                    <div class="value-item">
+                        <h4>💜 Empathy-Driven</h4>
+                        <p>Our platform is built with compassion, understanding, and genuine care for student well-being.</p>
+                    </div>
+                    <div class="value-item">
+                        <h4>🔬 Evidence-Based</h4>
+                        <p>We use proven psychological techniques and continuously improve based on research and feedback.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="theme-alignment">
+                <h2>Perfectly Aligned with Student Wellness</h2>
+                <p style="margin-bottom: 1rem; font-size: 1.1rem;">
+                    SoulNest addresses the critical need for accessible mental health support by seamlessly integrating three essential pillars:
+                </p>
+                <div class="theme-pillars">
+                    <div class="pillar">✅ Emotional Well-being</div>
+                    <div class="pillar">✅ Open Communication</div>
+                    <div class="pillar">✅ Human Connection</div>
+                </div>
+            </div>
+
+            <div style="background: #edf2f7; padding: 2rem; border-radius: 12px; margin: 2rem 0;">
+                <h3 style="color: #5a67d8; margin-bottom: 1rem; text-align: center;">Why SoulNest Matters</h3>
+                <p style="line-height: 1.8; color: #4a5568;">
+                    In today's fast-paced academic environment, students often feel isolated in their struggles. Traditional counseling services, while valuable, aren't always immediately accessible when emotions run high at 2 AM before an exam, or during a moment of anxiety between classes. SoulNest bridges this gap by providing instant, intelligent support while also facilitating meaningful connections with peers who truly understand what you're going through. We're not replacing professional help—we're complementing it with a first line of support that's always there when you need it.
+                </p>
+            </div>
+
+            <div class="cta-section">
+                <h3 style="color: #2d3748; margin-bottom: 1rem;">Ready to start your journey?</h3>
+                <a href="index.html" class="cta-button">Get Started Today</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

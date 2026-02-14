@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulNest - AI-Powered Emotional Wellness</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <i class="fas fa-heart"></i>
+                <span>SoulNest</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#resources">Resources</a>
+                <a href="file:///C:/Users/siddh/OneDrive/Desktop/my%20programs/hackathon/about.html">About</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Your emotional wellness journey starts here</h1>
+                <p>AI-powered emotional check-ins with instant support and anonymous peer connections</p>
+                <button class="cta-button" onclick="startCheckIn()">
+                    <i class="fas fa-heart"></i>
+                    Start Your Check-In
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Check-In Interface -->
+<section class="check-in-section" id="check-in">
+    <div class="container">
+        <div class="check-in-card">
+            <div class="check-in-header">
+                <h2>How are you feeling today?</h2>
+                <p>Share your thoughts and let our AI provide personalized support</p>
+            </div>
+            
+            <div class="mood-input">
+                <textarea 
+                    id="mood-text" 
+                    placeholder="Tell me about your day, your feelings, or what's on your mind..."
+                    rows="6"
+                ></textarea>
+            </div>
+
+            <!-- 🎤 Voice Controls -->
+<div style="text-align:center; margin:10px 0; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+
+    <!-- Speak Button -->
+    <button id="voice-btn" onclick="startVoice()" style="
+        padding:10px 20px;
+        border:none;
+        border-radius:8px;
+        background:linear-gradient(45deg,#6a5acd,#836fff);
+        color:white;
+        cursor:pointer;
+        font-size:14px;
+    ">
+        <i class="fas fa-microphone"></i> Speak
+    </button>
+
+    <!-- Stop Button -->
+    <button id="stop-voice-btn" onclick="stopVoice()" style="
+        padding:10px 20px;
+        border:none;
+        border-radius:8px;
+        background:linear-gradient(45deg,#ff4d4d,#ff1a1a);
+        color:white;
+        cursor:pointer;
+        font-size:14px;
+    ">
+        <i class="fas fa-stop"></i> Stop
+    </button>
+
+</div>
+
+          
+
+            <div class="mood-quick-select">
+                <p>Quick mood selection:</p>
+                <div class="mood-buttons">
+                    <button class="mood-btn" data-mood="happy">😊 Happy</button>
+                    <button class="mood-btn" data-mood="sad">😢 Sad</button>
+                    <button class="mood-btn" data-mood="anxious">😰 Anxious</button>
+                    <button class="mood-btn" data-mood="stressed">😤 Stressed</button>
+                    <button class="mood-btn" data-mood="excited">🤩 Excited</button>
+                    <button class="mood-btn" data-mood="confused">😕 Confused</button>
+                </div>
+            </div>
+
+            <button class="analyze-button" onclick="analyzeMood()">
+                <i class="fas fa-brain"></i>
+                Analyze My Mood
+            </button>
+        </div>
+    </div>
+</section>
+
+
+    <!-- AI Response Section -->
+    <section class="ai-response" id="ai-response" style="display: none;">
+        <div class="container">
+            <div class="response-card">
+                <div class="ai-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="response-content">
+                    <h3>AI Analysis</h3>
+                    <div id="mood-analysis"></div>
+                    <div id="coping-suggestions"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Peer Support Section -->
+    <section class="peer-support" id="peer-support" style="display: none;">
+        <div class="container">
+            <div class="support-options">
+                <h3>Connect with Others</h3>
+                <p>You're not alone. Connect anonymously with others who understand.</p>
+                
+                <div class="support-cards">
+                    <div class="support-card">
+                        <i class="fas fa-users"></i>
+                        <h4>Join Support Group</h4>
+                        <p>Connect with students feeling similar emotions</p>
+                        <button class="support-btn">Join Group Chat</button>
+                    </div>
+                    
+                    <div class="support-card">
+                        <i class="fas fa-user-friends"></i>
+                        <h4>1-on-1 Support</h4>
+                        <p>Get matched with a peer for private conversation</p>
+                        <button class="support-btn">Find Peer</button>
+                    </div>
+                    
+                    <div class="support-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h4>Campus Resources</h4>
+                        <p>Connect with professional counseling services</p>
+                        <button class="support-btn">View Resources</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2>How SoulNest Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Share Your Feelings</h3>
+                    <p>Type how you're feeling or select from quick mood options</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>AI Analysis</h3>
+                    <p>Our AI analyzes your mood and emotional state</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Get Support</h3>
+                    <p>Receive personalized coping strategies and peer connections</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>Why Choose SoulNest?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>100% Anonymous</h3>
+                    <p>Your privacy is our priority. Connect without revealing your identity.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-clock"></i>
+                    <h3>24/7 Available</h3>
+                    <p>Access support whenever you need it, day or night.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-brain"></i>
+                    <h3>AI-Powered</h3>
+                    <p>Advanced AI provides personalized emotional insights and support.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-heart-pulse"></i>
+                    <h3>Evidence-Based</h3>
+                    <p>Coping strategies based on proven psychological techniques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-heart"></i>
+                    <span>SoulNest</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="file:///C:/Users/siddh/OneDrive/Desktop/my%20programs/hackathon/tos.html">Terms of Service</a>
+                    <a href="#crisis">Crisis Resources</a>
+                    <a href="file:///C:/Users/siddh/OneDrive/Desktop/my%20programs/hackathon/contactus.html">Contact Us</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SoulNest. Empowering student emotional wellness.</p>
+                <p><strong>Crisis Support:</strong> If you're in crisis, call 998 (Suicide & Crisis Lifeline)</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
